@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CBGDOP-API", "CBGDOP-API\CBGDOP-API.csproj", "{42A6ACDD-D12E-4BF4-9B2E-8E8BC73BC18F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{42A6ACDD-D12E-4BF4-9B2E-8E8BC73BC18F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42A6ACDD-D12E-4BF4-9B2E-8E8BC73BC18F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42A6ACDD-D12E-4BF4-9B2E-8E8BC73BC18F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42A6ACDD-D12E-4BF4-9B2E-8E8BC73BC18F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {111780EB-6E5A-4DEE-ABF0-A23CBDD99414}
+	EndGlobalSection
+EndGlobal

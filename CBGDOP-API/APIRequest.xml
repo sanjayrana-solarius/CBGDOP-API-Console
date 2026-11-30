@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Requests>
+	<Scada>
+		<PushData>{"readingAt":"{0}","moisture_mg_m3":{1},"methane_mole_percent":{2},"h2s_mg_m3":{3},"totalSulphurIncludingH2s_mg_m3":{4},"co2N2O2_mole_percent":{5},"co2_mole_percent":{6},"oxygen_mole_percent":{7},"fresh_slurry_flow_scm_hr":{8},"raw_biogas_flow_scm_hr":{9},"purified_biogas_flow_scm_hr":{10},"dispatch_flow_kg_hr":{11},"slurry_FlowTotalizer_scm":{12},"raw_FlowTotalizer_scm":{13},"purified_FlowTotalizer_scm":{14},"dispatch_flowTotalizer_kg":{15}}</PushData>
+	</Scada>		
+</Requests>
+
