@@ -357,7 +357,9 @@ namespace CBGDOP_API
                             {
                                 // Handle cases where direct conversion fails (e.g., enum types)
                                 // You might need more specific handling here based on your model's types
-                                Console.WriteLine($"Warning: Could not convert '{value}' to type '{prop.PropertyType.Name}' for property '{prop.Name}'.");
+                                //Console.WriteLine($"Warning: Could not convert '{value}' to type '{prop.PropertyType.Name}' for property '{prop.Name}'.");
+                                Logger.LogInfo($"Warning: Could not convert '{value}' to type '{prop.PropertyType.Name}' for property '{prop.Name}'.");
+
                             }
                         }
                         else if (prop.PropertyType.IsValueType && Nullable.GetUnderlyingType(prop.PropertyType) == null)

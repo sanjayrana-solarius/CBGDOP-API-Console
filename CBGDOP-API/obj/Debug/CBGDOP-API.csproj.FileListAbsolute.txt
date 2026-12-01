@@ -11,3 +11,15 @@ D:\Projects\CBGDOP-API\CBGDOP-API\bin\Debug\Newtonsoft.Json.xml
 D:\Projects\CBGDOP-API\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.Up2Date
 D:\Projects\CBGDOP-API\CBGDOP-API\obj\Debug\CBGDOP-API.exe
 D:\Projects\CBGDOP-API\CBGDOP-API\obj\Debug\CBGDOP-API.pdb
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.AssemblyReference.cache
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.CoreCompileInputs.cache
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\CBGDOP-API.exe.config
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\CBGDOP-API.exe
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\CBGDOP-API.pdb
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\log4net.dll
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\Newtonsoft.Json.dll
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\log4net.pdb
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\log4net.xml
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.Up2Date
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.exe
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.pdb

@@ -1,0 +1,2 @@
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Release\CBGDOP-API.csproj.AssemblyReference.cache
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Release\CBGDOP-API.csproj.CoreCompileInputs.cache

@@ -80,7 +80,9 @@ namespace CBGDOP_API
                     string SCADA_Signature = "";
 
                     XmlDocument xmlDocRequests = new XmlDocument();
-                    Console.WriteLine(ConfigurationManager.AppSettings["ProjectBaseDir"] + "\\APIRequest.xml");
+                    //Console.WriteLine(ConfigurationManager.AppSettings["ProjectBaseDir"] + "\\APIRequest.xml");
+                    Logger.LogInfo(ConfigurationManager.AppSettings["ProjectBaseDir"] + "\\APIRequest.xml");
+
                     xmlDocRequests.Load(ConfigurationManager.AppSettings["ProjectBaseDir"] + "\\APIRequest.xml");
                     XmlNode nodeRequest = xmlDocRequests.DocumentElement.SelectSingleNode("/Requests");
 
@@ -136,7 +138,7 @@ namespace CBGDOP_API
                         }
                         catch (Exception err)
                         {
-                            Logger.LogError(string.Format("Error Description:{0}/r/n Stack:{1}", err.Message.ToString(), err.StackTrace.ToString()));
+                            Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}", err.Message.ToString(), err.StackTrace.ToString()));
                             continue;
                         }
                     }
@@ -147,8 +149,8 @@ namespace CBGDOP_API
             }
             catch (Exception err)
             {
-                Console.WriteLine(err.StackTrace);
-                Logger.LogError(string.Format("Error Description:{0}/r/n Stack:{1}", err.Message.ToString(), err.StackTrace.ToString()));
+                //Console.WriteLine(string.Format("Error Description:{0}/r/n Stack:{1}", err.Message.ToString(), err.StackTrace.ToString()));
+                Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}", err.Message.ToString(), err.StackTrace.ToString()));
                 //myTimerSchedulerPushData.Start();
             }
         }
