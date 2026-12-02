@@ -98,6 +98,8 @@ namespace CBGDOP_API
                         {
                             if (Convert.ToInt32(dr["Id"]) > 0)
                             {
+                                SCADA_Current_Timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
+
                                 string readingAt = dr["readingAt_With_Format"].ToString();
                                 //readingAt = DateTime.Now.ToString("yyyy-MM-dd") + "T" + DateTime.Now.ToString("HH:mm:ss") + "+05:30";
 
