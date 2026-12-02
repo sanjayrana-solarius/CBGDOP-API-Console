@@ -54,6 +54,18 @@ namespace CBGDOP_API
         {
             //theContext = currentContext;
 
+            string SCADA_Current_Timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
+            string SCADA_Device_Id = ConfigurationManager.AppSettings["SCADA_Device_Id"];
+            string SCADA_Shared_Secret_key = ConfigurationManager.AppSettings["SCADA_Shared_Secret_key"];
+            string SCADA_Signature = "";
+
+            SCADA_Signature = clsCommonOperations.CreateSCADASignature(SCADA_Shared_Secret_key, SCADA_Current_Timestamp, theBody);
+            objCollectionRequestHeaders = new Dictionary<string, string>();
+            //objCollectionRequestHeaders.Add("Content-Type", "application/json");
+            objCollectionRequestHeaders.Add("X-SCADA-Device-Id", SCADA_Device_Id);
+            objCollectionRequestHeaders.Add("X-SCADA-Timestamp", SCADA_Current_Timestamp);
+            objCollectionRequestHeaders.Add("X-SCADA-Signature", SCADA_Signature);
+
             string apiUrl = theApiUrl;
 
             string inputJson = theBody;

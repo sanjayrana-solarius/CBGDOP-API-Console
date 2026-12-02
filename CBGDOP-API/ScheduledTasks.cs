@@ -71,13 +71,7 @@ namespace CBGDOP_API
 
                 bool IsPushDataOnAPIEnable = ((ConfigurationManager.AppSettings["IsPushDataOnAPIEnable"] != null && ConfigurationManager.AppSettings["IsPushDataOnAPIEnable"].ToString() == "1") ? true : false);
                 if (IsPushDataOnAPIEnable == true)
-                {
-
-                    string SCADA_Current_Timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
-                    string SCADA_PushData_Api_Url = ConfigurationManager.AppSettings["SCADA_PushData_Api_Url"];
-                    string SCADA_Device_Id = ConfigurationManager.AppSettings["SCADA_Device_Id"];
-                    string SCADA_Shared_Secret_key = ConfigurationManager.AppSettings["SCADA_Shared_Secret_key"];
-                    string SCADA_Signature = "";
+                {                    
 
                     XmlDocument xmlDocRequests = new XmlDocument();
                     //Console.WriteLine(ConfigurationManager.AppSettings["ProjectBaseDir"] + "\\APIRequest.xml");
@@ -97,8 +91,7 @@ namespace CBGDOP_API
                         try
                         {
                             if (Convert.ToInt32(dr["Id"]) > 0)
-                            {
-                                SCADA_Current_Timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
+                            {                               
 
                                 string readingAt = dr["readingAt_With_Format"].ToString();
                                 //readingAt = DateTime.Now.ToString("yyyy-MM-dd") + "T" + DateTime.Now.ToString("HH:mm:ss") + "+05:30";
@@ -127,14 +120,8 @@ namespace CBGDOP_API
                                 strRequestBody = sbRequest.ToString();
                                 strRequestBody = JsonConvert.SerializeObject(JsonConvert.DeserializeObject(strRequestBody));
 
-                                SCADA_Signature = clsCommonOperations.CreateSCADASignature(SCADA_Shared_Secret_key, SCADA_Current_Timestamp, strRequestBody);
-                                objCollectionRequestHeaders = new Dictionary<string, string>();
-                                //objCollectionRequestHeaders.Add("Content-Type", "application/json");
-                                objCollectionRequestHeaders.Add("X-SCADA-Device-Id", SCADA_Device_Id);
-                                objCollectionRequestHeaders.Add("X-SCADA-Timestamp", SCADA_Current_Timestamp);
-                                objCollectionRequestHeaders.Add("X-SCADA-Signature", SCADA_Signature);
-
-
+                                string SCADA_PushData_Api_Url = ConfigurationManager.AppSettings["SCADA_PushData_Api_Url"];
+                                
                                 res = clsScadaAPICall.SendPostRequest(SCADA_PushData_Api_Url, objCollectionRequestHeaders, strRequestBody, StgId, StgId);
                             }
                         }
