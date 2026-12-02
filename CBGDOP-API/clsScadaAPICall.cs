@@ -126,7 +126,7 @@ namespace CBGDOP_API
             string strRequestMethod = "Post";
 
             string strEnd = "---------------------------------------------------------------------------------------------";
-            LoggerDataPushAPI.LogInfo(string.Format("Data Push API: \nRequest Method:- {0}\nRequest URL:- {1}\nRequest Header:- {2}\nRequest Data:- {3}\nResponse Data:- {4}\nResponse Code:- [{5}]\nResponse Message:- {6}\n{7}", strRequestMethod, apiUrl, Header, RequestBody.ToString(), ResponseBody.ToString(), StatusCode, StatusMessage, strEnd));
+            LoggerDataPushAPI.LogInfo(string.Format("Data Push API: \nRequest Method:- {0}\nRequest URL:- {1}\nRequest Header:- {2}\nRequest Data:- {3}\nResponse Data:- {4}\nResponse Code:- [{5}]\nResponse Message:- {6}\nStageId:- {7}\n{8}", strRequestMethod, apiUrl, Header, RequestBody.ToString(), ResponseBody.ToString(), StatusCode, StatusMessage, Min_Stg_Id, strEnd));
             //SaveScadaPushDataAPILog(Min_Stg_Id, Max_Stg_Id, Header, RequestBody, ResponseBody, StatusCode, StatusMessage, ResponseBatchId, theContext.Request.RequestContext.HttpContext);
             SaveScadaPushDataAPILog(Min_Stg_Id, Max_Stg_Id, Header, RequestBody, ResponseBody, StatusCode, StatusMessage, ResponseBatchId, null);
             return response;
