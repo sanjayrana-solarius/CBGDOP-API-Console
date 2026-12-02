@@ -58,8 +58,7 @@ namespace CBGDOP_API
             }
             catch (Exception err)
             {
-                Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}", err.Message.ToString(), err.StackTrace.ToString()));
-
+                Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}/r/n Inner Exception:{2}/r/n Full Exception:{3}", err.Message.ToString(), err.StackTrace.ToString(), (err.InnerException != null ? err.InnerException.ToString() : "No Inner Exception"), err.ToString()));
             }
         }
     }
