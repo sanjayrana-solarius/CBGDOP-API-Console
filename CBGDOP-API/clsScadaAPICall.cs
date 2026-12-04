@@ -31,7 +31,7 @@ namespace CBGDOP_API
         private clsScadaAPICall()
         { }
 
-        public static void SaveScadaPushDataAPILog(string Min_Stg_Id, string Max_Stg_Id, string Header, string RequestBody, string ResponseBody, string StatusCode, string StatusMessage, string ResponseBatchId, HttpContextBase currentContext)
+        public static void SaveScadaPushDataAPILog(string Min_Stg_Id, string Max_Stg_Id, string Header, string RequestBody, string ResponseBody, string StatusCode, string StatusMessage, string ResponseBatchId, HttpContextBase currentContext, string strArrStageId = "0")
         {
             clsObject theManager = new clsObject();
             theManager.Connection = DataMgr.GetConnection();
@@ -45,12 +45,13 @@ namespace CBGDOP_API
             clsUtility.AddParameters("@StatusCode", SqlDbType.VarChar, StatusCode.ToString());
             clsUtility.AddParameters("@StatusMessage", SqlDbType.VarChar, StatusMessage.ToString());
             clsUtility.AddParameters("@ResponseBatchId", SqlDbType.VarChar, ResponseBatchId.ToString());
+            clsUtility.AddParameters("@List_Stg_Id", SqlDbType.VarChar, strArrStageId.ToString());
 
             Int32 theRows = (Int32)theManager.ReturnObject(clsUtility.theParams, "Pr_SaveUpdatePushDataAPILog", clsUtility.ObjectEnum.ExecuteNonQuery);
 
         }
 
-        public static HttpResponseMessage SendPostRequest(string theApiUrl, Dictionary<string, string> objCollectionRequestHeaders, string theBody, string Min_Stg_Id = "0", string Max_Stg_Id = "0")
+        public static HttpResponseMessage SendPostRequest(string theApiUrl, Dictionary<string, string> objCollectionRequestHeaders, string theBody, string Min_Stg_Id = "0", string Max_Stg_Id = "0", string strArrStageId = "0")
         {
             //theContext = currentContext;
 
@@ -138,9 +139,9 @@ namespace CBGDOP_API
             string strRequestMethod = "Post";
 
             string strEnd = "---------------------------------------------------------------------------------------------";
-            LoggerDataPushAPI.LogInfo(string.Format("Data Push API: \nRequest Method:- {0}\nRequest URL:- {1}\nRequest Header:- {2}\nRequest Data:- {3}\nResponse Data:- {4}\nResponse Code:- [{5}]\nResponse Message:- {6}\nID:- {7}\n{8}", strRequestMethod, apiUrl, Header, RequestBody.ToString(), ResponseBody.ToString(), StatusCode, StatusMessage, Min_Stg_Id, strEnd));
+            LoggerDataPushAPI.LogInfo(string.Format("Data Push API: \nRequest Method:- {0}\nRequest URL:- {1}\nRequest Header:- {2}\nRequest Data:- {3}\nResponse Data:- {4}\nResponse Code:- [{5}]\nResponse Message:- {6}\nID:- {7}\n{8}", strRequestMethod, apiUrl, Header, RequestBody.ToString(), ResponseBody.ToString(), StatusCode, StatusMessage, strArrStageId, strEnd));
             //SaveScadaPushDataAPILog(Min_Stg_Id, Max_Stg_Id, Header, RequestBody, ResponseBody, StatusCode, StatusMessage, ResponseBatchId, theContext.Request.RequestContext.HttpContext);
-            SaveScadaPushDataAPILog(Min_Stg_Id, Max_Stg_Id, Header, RequestBody, ResponseBody, StatusCode, StatusMessage, ResponseBatchId, null);
+            SaveScadaPushDataAPILog(Min_Stg_Id, Max_Stg_Id, Header, RequestBody, ResponseBody, StatusCode, StatusMessage, ResponseBatchId, null,strArrStageId);
             return response;
         }
         

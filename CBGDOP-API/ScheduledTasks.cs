@@ -71,7 +71,7 @@ namespace CBGDOP_API
 
                 bool IsPushDataOnAPIEnable = ((ConfigurationManager.AppSettings["IsPushDataOnAPIEnable"] != null && ConfigurationManager.AppSettings["IsPushDataOnAPIEnable"].ToString() == "1") ? true : false);
                 if (IsPushDataOnAPIEnable == true)
-                {                    
+                {
 
                     XmlDocument xmlDocRequests = new XmlDocument();
                     //Console.WriteLine(ConfigurationManager.AppSettings["ProjectBaseDir"] + "\\APIRequest.xml");
@@ -85,55 +85,116 @@ namespace CBGDOP_API
                     //PushData Start
                     DataTable dtPushDataList = dsPushDataList.Tables[0];
 
-                    Logger.LogInfo("DOP API Batch Process Started");
-                    foreach (DataRow dr in dtPushDataList.Rows)
+                    DataView dvPushDataList = new DataView(dtPushDataList);
+                    dvPushDataList.RowFilter = "Id>0 ";
+                    dtPushDataList = dvPushDataList.ToTable();
+
+                    Logger.LogInfo(dtPushDataList.Rows.Count.ToString() + " Data Found to Process.");
+
+                    if (dtPushDataList.Rows.Count > 0)
                     {
-                        try
+                        int batchSize = Convert.ToInt32((string.IsNullOrEmpty(ConfigurationManager.AppSettings["BatchSize"]) ? "1" : ConfigurationManager.AppSettings["BatchSize"]));
+                        int totalRows = dtPushDataList.Rows.Count;
+                        for (int i = 0; i < totalRows; i += batchSize)
                         {
-                            if (Convert.ToInt32(dr["Id"]) > 0)
-                            {                               
+                            try
+                            {
 
-                                string readingAt = dr["readingAt_With_Format"].ToString();
-                                //readingAt = DateTime.Now.ToString("yyyy-MM-dd") + "T" + DateTime.Now.ToString("HH:mm:ss") + "+05:30";
+                                // Grab the next 50 rows and copy them into a new DataTable
+                                DataTable batchTable = dtPushDataList.AsEnumerable().Skip(i).Take(batchSize).CopyToDataTable();
 
-                                nodeRequest = xmlDocRequests.DocumentElement.SelectSingleNode("/Requests/Scada/PushData");
+                                Logger.LogInfo("Batch of " + batchTable.Rows.Count.ToString() + " Started.");
 
-                                string StgId = dr["StgId"].ToString();
-                                sbRequest = new StringBuilder();
-                                sbRequest.Append(nodeRequest.InnerText);
-                                sbRequest.Replace("{0}", readingAt);
-                                sbRequest.Replace("{1}", dr["moisture_mg_m3"].ToString());
-                                sbRequest.Replace("{2}", dr["methane_mole_percent"].ToString());
-                                sbRequest.Replace("{3}", dr["h2s_mg_m3"].ToString());
-                                sbRequest.Replace("{4}", dr["totalSulphurIncludingH2s_mg_m3"].ToString());
-                                sbRequest.Replace("{5}", dr["co2N2O2_mole_percent"].ToString());
-                                sbRequest.Replace("{6}", dr["co2_mole_percent"].ToString());
-                                sbRequest.Replace("{7}", dr["oxygen_mole_percent"].ToString());
-                                sbRequest.Replace("{8}", dr["fresh_slurry_flow_scm_hr"].ToString());
-                                sbRequest.Replace("{9}", dr["raw_biogas_flow_scm_hr"].ToString());
-                                sbRequest.Replace("{10}", dr["purified_biogas_flow_scm_hr"].ToString());
-                                sbRequest.Replace("{11}", dr["dispatch_flow_kg_hr"].ToString());
-                                sbRequest.Replace("{12}", dr["slurry_FlowTotalizer_scm"].ToString());
-                                sbRequest.Replace("{13}", dr["raw_FlowTotalizer_scm"].ToString());
-                                sbRequest.Replace("{14}", dr["purified_FlowTotalizer_scm"].ToString());
-                                sbRequest.Replace("{15}", dr["dispatch_flowTotalizer_kg"].ToString());
-                                strRequestBody = sbRequest.ToString();
-                                strRequestBody = JsonConvert.SerializeObject(JsonConvert.DeserializeObject(strRequestBody));
+                                if (batchTable.Rows.Count > 0)
+                                {
+                                    Logger.LogInfo("DOP API Batch Process Started");
 
-                                string SCADA_PushData_Api_Url = ConfigurationManager.AppSettings["SCADA_PushData_Api_Url"];
-                                
-                                res = clsScadaAPICall.SendPostRequest(SCADA_PushData_Api_Url, objCollectionRequestHeaders, strRequestBody, StgId, StgId);
+                                    string Min_StgId = "0";
+                                    string Max_StgId = "0";
+                                    Int32 rowIndex = 0;
+
+                                    List<int> arrStageId = new List<int>();
+
+                                    sbRequest = new StringBuilder();
+                                    sbRequest.Append("[");
+                                    foreach (DataRow dr in batchTable.Rows)
+                                    {
+                                        try
+                                        {
+                                            if (Convert.ToInt32(dr["Id"]) > 0)
+                                            {
+                                                rowIndex++;
+
+                                                string readingAt = dr["readingAt_With_Format"].ToString();
+                                                //readingAt = DateTime.Now.ToString("yyyy-MM-dd") + "T" + DateTime.Now.ToString("HH:mm:ss") + "+05:30";
+
+                                                nodeRequest = xmlDocRequests.DocumentElement.SelectSingleNode("/Requests/Scada/PushData");
+
+                                                sbRequest.Append(nodeRequest.InnerText);
+                                                sbRequest.Replace("{0}", readingAt);
+                                                sbRequest.Replace("{1}", dr["moisture_mg_m3"].ToString());
+                                                sbRequest.Replace("{2}", dr["methane_mole_percent"].ToString());
+                                                sbRequest.Replace("{3}", dr["h2s_mg_m3"].ToString());
+                                                sbRequest.Replace("{4}", dr["totalSulphurIncludingH2s_mg_m3"].ToString());
+                                                sbRequest.Replace("{5}", dr["co2N2O2_mole_percent"].ToString());
+                                                sbRequest.Replace("{6}", dr["co2_mole_percent"].ToString());
+                                                sbRequest.Replace("{7}", dr["oxygen_mole_percent"].ToString());
+                                                sbRequest.Replace("{8}", dr["fresh_slurry_flow_scm_hr"].ToString());
+                                                sbRequest.Replace("{9}", dr["raw_biogas_flow_scm_hr"].ToString());
+                                                sbRequest.Replace("{10}", dr["purified_biogas_flow_scm_hr"].ToString());
+                                                sbRequest.Replace("{11}", dr["dispatch_flow_kg_hr"].ToString());
+                                                sbRequest.Replace("{12}", dr["slurry_FlowTotalizer_scm"].ToString());
+                                                sbRequest.Replace("{13}", dr["raw_FlowTotalizer_scm"].ToString());
+                                                sbRequest.Replace("{14}", dr["purified_FlowTotalizer_scm"].ToString());
+                                                sbRequest.Replace("{15}", dr["dispatch_flowTotalizer_kg"].ToString());
+                                                sbRequest.Append(",");
+
+                                                string StgId = dr["StgId"].ToString();
+                                                arrStageId.Add(Convert.ToInt32(StgId));
+
+                                                if (rowIndex == 1)
+                                                {
+                                                    Min_StgId = StgId.ToString();
+                                                }
+                                                Max_StgId = StgId.ToString();
+
+                                            }
+                                        }
+                                        catch (Exception err)
+                                        {
+                                            //Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}/r/n Inner Exception:{2}/r/n Full Exception:{3}", err.Message.ToString(), err.StackTrace.ToString(), (err.InnerException != null ? err.InnerException.ToString() : "No Inner Exception"), err.ToString()));
+                                            continue;
+                                        }
+                                    }
+
+                                    strRequestBody = sbRequest.ToString();
+                                    strRequestBody = strRequestBody.TrimEnd(',');
+                                    strRequestBody += "]";
+                                    strRequestBody = JsonConvert.SerializeObject(JsonConvert.DeserializeObject(strRequestBody));
+
+                                    string SCADA_PushData_Api_Url = ConfigurationManager.AppSettings["SCADA_PushData_Api_Url"];
+
+                                    if (arrStageId != null && arrStageId.Count > 0)
+                                    {
+                                        string strArrStageId = string.Join(",", arrStageId);
+                                        res = clsScadaAPICall.SendPostRequest(SCADA_PushData_Api_Url, objCollectionRequestHeaders, strRequestBody, Min_StgId, Max_StgId, strArrStageId);
+                                    }
+                                }
+                                Logger.LogInfo("Batch of " + batchTable.Rows.Count.ToString() + " Complete.");
+                            }
+                            catch (Exception err)
+                            {
+                                //Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}/r/n Inner Exception:{2}/r/n Full Exception:{3}", err.Message.ToString(), err.StackTrace.ToString(), (err.InnerException != null ? err.InnerException.ToString() : "No Inner Exception"), err.ToString()));
+                                continue;
                             }
                         }
-                        catch (Exception err)
-                        {
-                            //Logger.LogInfo(string.Format("Error Description:{0}/r/n Stack:{1}/r/n Inner Exception:{2}/r/n Full Exception:{3}", err.Message.ToString(), err.StackTrace.ToString(), (err.InnerException != null ? err.InnerException.ToString() : "No Inner Exception"), err.ToString()));
-                            continue;
-                        }
+                        //Payment Data Start
+                        
                     }
-                    //Payment Data Start
-                    Logger.LogInfo("API Batch Process Complete.");
+                    
+
                 }
+                Logger.LogInfo("API Batch Process Complete.");
                 //myTimerSchedulerPushData.Start();
             }
             catch (Exception err)
