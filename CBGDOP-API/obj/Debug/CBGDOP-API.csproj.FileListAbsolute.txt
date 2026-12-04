@@ -36,3 +36,16 @@ C:\Projects\CBGDOP-API-Console-Test\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.CoreC
 C:\Projects\CBGDOP-API-Console-Test\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.Up2Date
 C:\Projects\CBGDOP-API-Console-Test\CBGDOP-API\obj\Debug\CBGDOP-API.exe
 C:\Projects\CBGDOP-API-Console-Test\CBGDOP-API\obj\Debug\CBGDOP-API.pdb
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\CBGDOP-API.exe.config
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\CBGDOP-API.exe
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\CBGDOP-API.pdb
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\log4net.dll
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\Newtonsoft.Json.dll
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\log4net.pdb
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\log4net.xml
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\bin\Debug\Newtonsoft.Json.xml
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.AssemblyReference.cache
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.CoreCompileInputs.cache
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.Up2Date
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.exe
+D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.pdb
