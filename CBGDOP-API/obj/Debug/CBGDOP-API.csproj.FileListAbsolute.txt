@@ -49,3 +49,4 @@ D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.CoreCompil
 D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.csproj.Up2Date
 D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.exe
 D:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.pdb
+C:\Projects\CBGDOP-API-Console\CBGDOP-API\obj\Debug\CBGDOP-API.exe.config
