@@ -20,7 +20,7 @@ namespace CBGDOP_API
 
         public SchedulerService()
         {
-            ServiceName = "CBGDOPService";
+            ServiceName = "CBG-DOPService";
         }
 
         protected override void OnStart(string[] args)
