@@ -8,3 +8,13 @@ Response Code:- [202]
 Response Message:- Telemetry batch queued successfully for processing
 ID:- 3579
 ---------------------------------------------------------------------------------------------
+12-07-2026 11:55:55.923 [4] [INFO]  [LoggerDataPushAPI] -  Data Push API: 
+Request Method:- Post
+Request URL:- https://gobardhan.gov.in/api/v1/public/scada/telemetry
+Request Header:- {"X-SCADA-Device-Id":"38:A2:8C:00:04:18","X-SCADA-Timestamp":"1796624755","X-SCADA-Signature":"53950b8e7f251ce1ba811bf5b3f76e83a8a603cee79006dbe3bcfd6ad87d7291"}
+Request Data:- [{"readingAt":"2026-12-07T11:54:53+05:30","moisture_mg_m3":0.0,"methane_mole_percent":100.0,"h2s_mg_m3":0.0,"totalSulphurIncludingH2s_mg_m3":0.0,"co2N2O2_mole_percent":0.0,"co2_mole_percent":0.0,"oxygen_mole_percent":0.0,"fresh_slurry_flow_scm_hr":25.4,"raw_biogas_flow_scm_hr":25.0,"purified_biogas_flow_scm_hr":0.0,"dispatch_flow_kg_hr":0.0,"slurry_FlowTotalizer_scm":12548750.75,"raw_FlowTotalizer_scm":86400.0,"purified_FlowTotalizer_scm":0.0,"dispatch_flowTotalizer_kg":0.0}]
+Response Data:- {"status":"Accepted","message":"Telemetry batch queued successfully for processing","batchId":"1f046663-532a-4879-b08f-646e69b35eda","processedCount":1,"readings":[{"readingAt":"2026-12-07T06:24:53Z","ch4Pct":100.0,"dispatchFlow":0.0,"anomalyType":"High","remarks":null,"anomaly":false}]}
+Response Code:- [202]
+Response Message:- Telemetry batch queued successfully for processing
+ID:- 3580
+---------------------------------------------------------------------------------------------
